@@ -7,7 +7,7 @@ from datetime import datetime
 HOST = "0.0.0.0"  # Listen on all available interfaces
 PORT = 8765
 
-async def handle_client(websocket, path):
+async def handle_client(websocket):
     
     client_address = websocket.remote_address
     print(f"[*] New connection established from {client_address}")
