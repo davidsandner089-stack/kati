@@ -1,14 +1,15 @@
 import asyncio
 import websockets
 import json
+import os
 from datetime import datetime
 
 # Configuration
 HOST = "0.0.0.0"  # Listen on all available interfaces
-PORT = 8765
+PORT = int(os.environ.get("PORT", 8765))
 
-async def handle_client(websocket):
-    
+async def handle_client(websocket, path=None):
+  
     client_address = websocket.remote_address
     print(f"[*] New connection established from {client_address}")
     
@@ -48,4 +49,3 @@ if __name__ == "__main__":
         asyncio.run(main())
     except KeyboardInterrupt:
         print("\n[*] Server shutting down.")
-
