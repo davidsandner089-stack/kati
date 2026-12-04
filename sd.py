@@ -41,7 +41,7 @@ async def handle_client(websocket, path=None):
         print(f"[-] Error handling client {client_address}: {e}")
 
 async def main():
-    print(f"[*] Starting Keylogger Server on {HOST}:{PORT}...")
+    print(f"[*] Starting Server on {HOST}:{PORT}...")
     print("[*] Waiting for clients to connect...")
     
     async with websockets.serve(handle_client, HOST, PORT):
